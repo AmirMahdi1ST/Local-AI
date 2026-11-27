@@ -55,7 +55,9 @@ Local-AI/
 │   ├── auto_setup.ps1          # Windows native model discovery & VS Code Continue sync
 │   ├── auto_setup.sh           # macOS/Linux native model discovery & VS Code Continue sync
 │   ├── install_engine.ps1      # One-time llama.cpp downloader for Windows
-│   └── install_engine.sh       # One-time llama.cpp downloader for macOS & Linux
+│   ├── install_engine.sh       # One-time llama.cpp downloader for macOS & Linux
+│   ├── mcp_super_tools.ps1     # Native Windows MCP server (Web search, URL reader, Zip/Unzip, Dir list, System info)
+│   └── mcp_super_tools.sh      # Native macOS/Linux MCP server (Web search, URL reader, Zip/Unzip, Dir list, System info)
 ├── templates/
 │   └── qwen-coder-tools.jinja  # Fixes native OpenAI tool_calls on quantized Qwen2.5-Coder models
 ├── 1-Start-AI-Fast.bat         # [Windows] Fast Web Chat + VS Code Coding Agent server

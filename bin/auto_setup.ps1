@@ -5,6 +5,8 @@ $ModelsDir = Join-Path $BaseDir "models"
 $TemplatesDir = Join-Path $BaseDir "templates"
 $QwenJinja = (Join-Path $TemplatesDir "qwen-coder-tools.jinja") -replace '\\', '/'
 $PresetsIni = Join-Path $TemplatesDir "presets.ini"
+$McpJsonPath = Join-Path $TemplatesDir "mcp-servers.json"
+$McpScriptPath = (Join-Path $PSScriptRoot "mcp_super_tools.ps1") -replace '\\', '/'
 $Port = 8090
 
 New-Item -ItemType Directory -Force -Path $ModelsDir, $TemplatesDir | Out-Null
@@ -59,10 +61,31 @@ foreach ($File in $GgufFiles) {
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllLines($PresetsIni, $PresetLines, $Utf8NoBom)
 
+$McpConfigJson = @{
+    mcpServers = @{
+        "local-super-tools" = @{
+            command = "powershell"
+            args    = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $McpScriptPath)
+        }
+    }
+} | ConvertTo-Json -Depth 10
+[System.IO.File]::WriteAllText($McpJsonPath, $McpConfigJson, $Utf8NoBom)
+
+$YamlLines.Add("mcpServers:")
+$YamlLines.Add("  - name: Local Super Tools")
+$YamlLines.Add("    type: stdio")
+$YamlLines.Add("    command: powershell")
+$YamlLines.Add("    args:")
+$YamlLines.Add("      - -NoProfile")
+$YamlLines.Add("      - -ExecutionPolicy")
+$YamlLines.Add("      - Bypass")
+$YamlLines.Add("      - -File")
+$YamlLines.Add("      - `"$McpScriptPath`"")
+
 if ($GgufFiles.Count -gt 0) {
     $ContinueDir = Join-Path $env:USERPROFILE ".continue"
     New-Item -ItemType Directory -Force -Path $ContinueDir | Out-Null
     $ConfigYaml = Join-Path $ContinueDir "config.yaml"
     [System.IO.File]::WriteAllLines($ConfigYaml, $YamlLines, $Utf8NoBom)
-    Write-Host "[Local-AI] Synced $($GgufFiles.Count) model(s) to VS Code Continue ($ConfigYaml)" -ForegroundColor Yellow
+    Write-Host "[Local-AI] Synced $($GgufFiles.Count) model(s) + Super-Tools MCP to VS Code Continue ($ConfigYaml)" -ForegroundColor Yellow
 }

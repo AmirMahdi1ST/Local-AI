@@ -8,9 +8,12 @@ bin/*
 !bin/auto_setup.sh
 !bin/install_engine.ps1
 !bin/install_engine.sh
+!bin/mcp_super_tools.ps1
+!bin/mcp_super_tools.sh
 
-# Auto-generated machine-specific preset paths
+# Auto-generated machine-specific preset & MCP paths
 templates/presets.ini
+templates/mcp-servers.json
 
 # OS & Editor junk
 .DS_Store

@@ -7,6 +7,8 @@ MODELS_DIR="$BASE_DIR/models"
 TEMPLATES_DIR="$BASE_DIR/templates"
 QWEN_JINJA="$TEMPLATES_DIR/qwen-coder-tools.jinja"
 PRESETS_INI="$TEMPLATES_DIR/presets.ini"
+MCP_JSON="$TEMPLATES_DIR/mcp-servers.json"
+MCP_SCRIPT="$SCRIPT_DIR/mcp_super_tools.sh"
 PORT="${LOCAL_AI_PORT:-8090}"
 
 mkdir -p "$MODELS_DIR" "$TEMPLATES_DIR"
@@ -73,11 +75,31 @@ for FILE in "${GGUF_FILES[@]}"; do
     } >> "$YAML_TMP"
 done
 
+cat <<EOF > "$MCP_JSON"
+{
+  "mcpServers": {
+    "local-super-tools": {
+      "command": "bash",
+      "args": ["$MCP_SCRIPT"]
+    }
+  }
+}
+EOF
+
+cat <<EOF >> "$YAML_TMP"
+mcpServers:
+  - name: Local Super Tools
+    type: stdio
+    command: bash
+    args:
+      - "$MCP_SCRIPT"
+EOF
+
 if [ "$COUNT" -gt 0 ]; then
     CONTINUE_DIR="$HOME/.continue"
     mkdir -p "$CONTINUE_DIR"
     cp "$YAML_TMP" "$CONTINUE_DIR/config.yaml"
-    echo "[Local-AI] Synced $COUNT model(s) to VS Code Continue ($CONTINUE_DIR/config.yaml)"
+    echo "[Local-AI] Synced $COUNT model(s) + Super-Tools MCP to VS Code Continue ($CONTINUE_DIR/config.yaml)"
 else
     echo "[Local-AI] WARNING: No .gguf models found in $MODELS_DIR"
     echo "           Drop any .gguf model into $MODELS_DIR and re-run!"

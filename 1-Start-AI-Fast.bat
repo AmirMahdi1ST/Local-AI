@@ -31,9 +31,9 @@ echo.
 start "" cmd /c "timeout /t 2 >nul & start http://127.0.0.1:8090"
 
 if exist "%ROOT%\templates\presets.ini" (
-    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-preset "%ROOT%\templates\presets.ini" --models-max 1 -t 4 -np 1 -c 32768 -ctk q8_0 -ctv q8_0 --context-shift --jinja --host 127.0.0.1 --port 8090
+    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-preset "%ROOT%\templates\presets.ini" --models-max 1 -t 4 -np 1 -c 32768 -n -1 --reasoning-budget -1 -ctk q8_0 -ctv q8_0 --context-shift --jinja --cors-origins "*" --host 127.0.0.1 --port 8090
 ) else (
-    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-max 1 -t 4 -np 1 -c 32768 -ctk q8_0 -ctv q8_0 --context-shift --jinja --host 127.0.0.1 --port 8090
+    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-max 1 -t 4 -np 1 -c 32768 -n -1 --reasoning-budget -1 -ctk q8_0 -ctv q8_0 --context-shift --jinja --cors-origins "*" --host 127.0.0.1 --port 8090
 )
 
 pause

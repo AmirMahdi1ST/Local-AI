@@ -40,19 +40,22 @@ else
 fi
 
 echo ""
-echo "[INFO] FULL UNRESTRICTED AGENT MODE ENABLED (--agent: shell, archives, all file types)"
+echo "[INFO] SUPER-AGENT UNLEASHED: Host Shell + File R/W/Edit + Zip/Unzip + Live Web Search + MCP"
 echo "[INFO] Listening on http://127.0.0.1:$PORT (threads=$THREADS, ngl=$NGL)..."
 echo ""
 
-PRESET_ARGS=()
+EXTRA_ARGS=()
 if [ -s "$ROOT/templates/presets.ini" ]; then
-    PRESET_ARGS=(--models-preset "$ROOT/templates/presets.ini")
+    EXTRA_ARGS+=(--models-preset "$ROOT/templates/presets.ini")
+fi
+if [ -s "$ROOT/templates/mcp-servers.json" ]; then
+    EXTRA_ARGS+=(--mcp-servers-config "$ROOT/templates/mcp-servers.json")
 fi
 
 exec "$ROOT/bin/llama-server" \
     --models-dir "$ROOT/models" \
-    "${PRESET_ARGS[@]}" \
+    "${EXTRA_ARGS[@]}" \
     --models-max 1 \
-    -t "$THREADS" -ngl "$NGL" -np 1 -c 32768 -ctk q8_0 -ctv q8_0 --context-shift --jinja \
-    --agent \
+    -t "$THREADS" -ngl "$NGL" -np 1 -c 32768 -n -1 --reasoning-budget -1 -ctk q8_0 -ctv q8_0 --context-shift --jinja \
+    --agent --ui-mcp-proxy --ui-mcp-proxy-allow-private-urls --media-allow-private-urls --cors-origins "*" \
     --host 127.0.0.1 --port "$PORT"
