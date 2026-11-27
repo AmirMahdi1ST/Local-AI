@@ -40,7 +40,7 @@ else
 fi
 
 echo ""
-echo "[INFO] Browser Agent tools enabled: read_file, write_file, edit_file"
+echo "[INFO] All Browser Agent tools enabled (list folders, search, read/write/edit files, shell)"
 echo "[INFO] Listening on http://127.0.0.1:$PORT (threads=$THREADS, ngl=$NGL)..."
 echo ""
 
@@ -54,5 +54,5 @@ exec "$ROOT/bin/llama-server" \
     "${PRESET_ARGS[@]}" \
     --models-max 1 \
     -t "$THREADS" -ngl "$NGL" -np 1 -c 8192 --jinja \
-    --tools read_file,write_file,edit_file \
+    --tools all \
     --host 127.0.0.1 --port "$PORT"

@@ -23,17 +23,17 @@ taskkill /F /IM llama-server.exe >nul 2>&1
 powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%\bin\auto_setup.ps1"
 
 echo.
-echo [INFO] Browser Agent tools enabled: read_file, write_file, edit_file
-echo [NOTE] First message in a new chat takes ~45-60s on CPU to process agent tools.
+echo [INFO] All Browser Agent tools enabled (list folders, search, read/write/edit files, shell)
+echo [NOTE] First message in a new chat takes ~35-50s on CPU to cache agent tools.
 echo        Keep this window open!
 echo.
 
 start "" cmd /c "timeout /t 2 >nul & start http://127.0.0.1:8090"
 
 if exist "%ROOT%\templates\presets.ini" (
-    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-preset "%ROOT%\templates\presets.ini" --models-max 1 -t 4 -np 1 -c 8192 --jinja --tools read_file,write_file,edit_file --host 127.0.0.1 --port 8090
+    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-preset "%ROOT%\templates\presets.ini" --models-max 1 -t 4 -np 1 -c 8192 --jinja --tools all --host 127.0.0.1 --port 8090
 ) else (
-    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-max 1 -t 4 -np 1 -c 8192 --jinja --tools read_file,write_file,edit_file --host 127.0.0.1 --port 8090
+    "%ROOT%\bin\llama-server.exe" --models-dir "%ROOT%\models" --models-max 1 -t 4 -np 1 -c 8192 --jinja --tools all --host 127.0.0.1 --port 8090
 )
 
 pause
