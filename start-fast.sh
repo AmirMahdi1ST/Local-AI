@@ -58,5 +58,5 @@ exec "$ROOT/bin/llama-server" \
     --models-dir "$ROOT/models" \
     "${PRESET_ARGS[@]}" \
     --models-max 1 \
-    -t "$THREADS" -ngl "$NGL" -np 1 -c 8192 --jinja \
+    -t "$THREADS" -ngl "$NGL" -np 1 -c 32768 -ctk q8_0 -ctv q8_0 --context-shift --jinja \
     --host 127.0.0.1 --port "$PORT"
