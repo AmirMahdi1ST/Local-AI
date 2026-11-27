@@ -40,7 +40,7 @@ else
 fi
 
 echo ""
-echo "[INFO] All Browser Agent tools enabled (list folders, search, read/write/edit files, shell)"
+echo "[INFO] FULL UNRESTRICTED AGENT MODE ENABLED (--agent: shell, archives, all file types)"
 echo "[INFO] Listening on http://127.0.0.1:$PORT (threads=$THREADS, ngl=$NGL)..."
 echo ""
 
@@ -54,5 +54,5 @@ exec "$ROOT/bin/llama-server" \
     "${PRESET_ARGS[@]}" \
     --models-max 1 \
     -t "$THREADS" -ngl "$NGL" -np 1 -c 32768 -ctk q8_0 -ctv q8_0 --context-shift --jinja \
-    --tools file_glob_search,read_file,write_file,edit_file \
+    --agent \
     --host 127.0.0.1 --port "$PORT"
