@@ -1,0 +1,19 @@
+# Ignore heavy GGUF model weights (GitHub 100MB file limit)
+models/*
+!models/.gitkeep
+
+# Ignore platform-specific llama.cpp binaries inside bin/, keep cross-platform scripts
+bin/*
+!bin/auto_setup.ps1
+!bin/auto_setup.sh
+!bin/install_engine.ps1
+!bin/install_engine.sh
+
+# Auto-generated machine-specific preset paths
+templates/presets.ini
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
