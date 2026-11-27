@@ -2,6 +2,10 @@
 models/*
 !models/.gitkeep
 
+# Ignore personal persistent agent memory
+memory/*
+!memory/.gitkeep
+
 # Ignore platform-specific llama.cpp binaries inside bin/, keep cross-platform scripts
 bin/*
 !bin/auto_setup.ps1
